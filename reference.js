@@ -347,7 +347,7 @@
     {label:'教育背景',words:'安徽农业大学 英语 本科 school',icon:'school',type:'页面',hash:'#education'},
     {label:'联系方式',words:'电话 微信 vx 邮箱 email',icon:'mail',type:'页面',hash:'#contact'},
     ...data.games.map(game=>({label:game.title,words:`AI Coding 小游戏 ${game.type} ${game.summary} ${game.subtitle} ${game.tags.join(' ')} ${game.playUrl?'网页试玩 网页 试玩 浏览器':''}`,icon:'game',type:'游戏',game})),
-    {label:'下载完整简历',words:'resume word',icon:'download',type:'快捷操作',action:'resume'},
+    {label:'下载简历 PDF',words:'resume word',icon:'download',type:'快捷操作',action:'resume'},
     {label:'复制邮箱',words:'copy email 邮件',icon:'copy',type:'快捷操作',action:'copy'},
     {label:'手动复制邮箱',words:'email 邮件 地址',icon:'mail',type:'快捷操作',action:'email'},
     {label:'切换深色 / 浅色模式',words:'theme 外观 主题',icon:'sun',type:'快捷操作',action:'theme'},
@@ -373,7 +373,7 @@
     else if(action==='theme')toggleTheme();
     else if(action==='motion')toggleMotion();
     else if(action==='resume'){
-      const link=document.createElement('a');link.href=data.resumeUrl;link.download='邢皓楠-系统策划-2026.docx';document.body.append(link);link.click();link.remove();
+      const link=document.createElement('a');link.href=data.resumeUrl;link.download='邢皓楠-系统策划-2026.pdf';document.body.append(link);link.click();link.remove();
     }
   };
   const executeCommand=(index,keyboard=false)=>{

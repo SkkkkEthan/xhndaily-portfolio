@@ -1,6 +1,6 @@
 window.PORTFOLIO = {
   "email": "1070521208@qq.com",
-  "resumeUrl": "邢皓楠-系统策划-2026.docx",
+  "resumeUrl": "邢皓楠-系统策划-2026.pdf",
   "games": [
     {
       "id": "goodnight-count",
