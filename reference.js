@@ -43,7 +43,7 @@
   const experiences = [
     {id:'miya',logo:'bilibili.png',logoAlt:'哔哩哔哩 logo（合作方）',logoDark:true,company:'米娅喵游戏（bilibili合作）',role:'系统策划',roles:'system',dates:'2025.03 — 2026.06',summary:'负责核心玩法框架、PVE 玩法与策划工作流。',tasks:['负责竞品调研与系统架构设计，搭建核心玩法框架。','主导 PVE 玩法全流程设计与落地。','建立策划工作流标准，提升团队协作与交付效率。'],tags:['玩法框架','PVE 设计','工作流']},
     {id:'niuke',logo:'neocraft.png',logoAlt:'NEOCRAFT logo',logoDark:true,company:'扭壳网络科技有限公司',role:'玩法策划',roles:'gameplay',dates:'2024.07 — 2025.01',summary:'负责 PVP、PVE、GVG、GVE 玩法设计与持续优化。',tasks:['负责 PVP、PVE 玩法设计与优化。','设计与优化 GVG、GVE 玩法。','兼顾玩法深度与不同层级玩家体验。'],tags:['PVP / PVE','GVG / GVE','玩法迭代']},
-    {id:'shengqu',logo:'shengqu.jpg',logoAlt:'盛趣游戏 logo',company:'盛趣游戏',role:'玩法 / 运营策划',roles:'gameplay operations',dates:'2021.12 — 2022.04',summary:'负责玩法迭代、运营活动与新区联合运营。',tasks:['负责玩法迭代与内容设计，配合版本更新节奏。','统筹运营活动设计与新区联合运营。','联动运营与研发，推进活动落地与数据调优。'],tags:['玩法迭代','运营活动','数据调优']},
+    {id:'shengqu',logo:'shengqu.jpg',logoAlt:'盛趣游戏 logo',company:'盛趣游戏',role:'玩法 / 运营策划',roles:'gameplay operations',dates:'2021.12 — 2024.04',summary:'负责玩法迭代、运营活动与新区联合运营。',tasks:['负责玩法迭代与内容设计，配合版本更新节奏。','统筹运营活动设计与新区联合运营。','联动运营与研发，推进活动落地与数据调优。'],tags:['玩法迭代','运营活动','数据调优']},
     {id:'dianchu',logo:'dianchu.png',logoAlt:'点触科技 logo',logoDark:true,company:'厦门点触科技股份有限公司',role:'系统策划',roles:'system',dates:'2020.06 — 2021.11',summary:'主导竞品拆解，负责玩法方案、调优与迭代。',tasks:['主导竞品拆解。','输出可落地的设计方案。','负责玩法设计、调优和持续迭代。'],tags:['竞品拆解','方案设计','持续迭代']}
   ];
   document.querySelector('#experience-list').innerHTML = experiences.map(item => `
@@ -373,7 +373,7 @@
     else if(action==='theme')toggleTheme();
     else if(action==='motion')toggleMotion();
     else if(action==='resume'){
-      const link=document.createElement('a');link.href=data.resumeUrl;link.download='';document.body.append(link);link.click();link.remove();
+      const link=document.createElement('a');link.href=data.resumeUrl;link.download='邢皓楠-系统策划-2026.docx';document.body.append(link);link.click();link.remove();
     }
   };
   const executeCommand=(index,keyboard=false)=>{
