@@ -196,6 +196,15 @@ body nav{height:60px}main{padding-top:12px}
 #plan{gap:7px;padding:14px 17px}
 #stats,#tray{padding:10px 18px}
 }
+
+body.arrival>main,body.arrival>header{visibility:hidden}
+body.arrival #modal::backdrop{background:linear-gradient(#8bd6db,#def2db 65%,#f6e6bc)}
+#modal.welcome{width:min(422px,94vw);padding:20px;text-align:center}
+#modal.welcome h2{margin:0 0 12px}
+#port{width:100%;max-height:27dvh;object-fit:cover;image-rendering:pixelated;border-radius:14px;display:block}
+#modal.welcome button{display:block;width:100%;margin:10px 0;padding:12px;text-align:left;white-space:normal}
+#modal.welcome button small{display:block;font-weight:400;color:inherit;margin-top:4px;font-size:13px}
+#modal.welcome h3{margin:14px 0 8px}#modal.welcome p{font-size:13px;line-height:1.6;margin:12px 0 0}
 </style><header><nav><div class=logo><svg width=44 height=42 viewBox="0 0 44 42"><rect x=1 y=1 width=41 height=39 rx=12 fill="#19654e"/><path fill="#ecffbb" d="M7 11h6v5h5v5h8v-5h5v-5h6v12h-5v5h-6v5h-8v-5h-6v-5H7z"/><path fill="#ffb253" d="M19 7h6v6h-6z"/></svg>健身模拟器</div><div class="dock"><button  aria-label="今日" title="今日" onclick="window.scrollTo(0,0)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg><span>今日</span></button><button  aria-label="身体档案" title="身体档案" onclick="profile()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8v8M1 10v4m6-9v14m10-14v14m3-11v8m3-6v4M7 12h10"/></svg><span>身体档案</span></button><button  aria-label="海风街" title="海风街" onclick="friends()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M15 21v-2a6 6 0 0 0-12 0v2M9 3a4 4 0 1 0 .1 8A4 4 0 0 0 9 3m8 1q6 4 0 7m1 3q4 1 4 7"/></svg><span>海风街</span></button><button  aria-label="日记" title="日记" onclick="journal()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h15v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M7 3v18m4-13h5m-5 4h4"/></svg><span>日记</span></button><button id=storyBtn aria-label="人生报告" title="人生报告" onclick="report()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 20h18M5 16v-5m6 5V4m6 12V8"/></svg><span>人生报告</span></button><button  aria-label="存档" title="存档" onclick="backup()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1m3 0v7h9V3M7 21v-7h10v7"/></svg><span>存档</span></button><button  aria-label="新人生" title="新人生" onclick="create()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>新人生</span></button></div></nav></header>
 <main><p hidden class="note warn" id=storageWarning role=status></p><button id=repairOpen hidden onclick="backup()">打开本机存档</button><div class=layout><div class=box><div class=scene><canvas width=320 height=190 id=art aria-label="海滨训练室中的像素角色"></canvas><div class=stamp id=day></div><button id=light6 onclick="cycle6()" title="切换晨光、落霞、月夜或随日变化">随日 · 晨光</button><div class=talk id=talk></div></div><div class=pad id=stats></div><section id=tray></section></div>
 <section class="box pad plan" id=plan></section></div><section class=box id=circle></section><section class="box log" id=log></section><div class=savebar><button class=link onclick="backup()">存档管理 · 导入 / 导出</button></div><div class=foot id=foot></div></main><dialog id=modal></dialog>
@@ -415,7 +424,7 @@ function restoreEvents(next){
 }
 function restoreSlot(){
  try{lastSlot=localStorage.getItem(key);let raw=lastSlot??(localStorage.getItem('fitlife04')||localStorage.getItem('fitlife03')||localStorage.getItem('fitlife02')||localStorage.getItem('fitlife01'))
- if(raw!==null){brokenRaw=raw;restoreEvents(cleanImport(JSON.parse(raw)));brokenRaw=null}
+ if(raw!==null){brokenRaw=raw;restoreEvents(cleanImport(JSON.parse(raw)));brokenRaw=null;hasLocal=true}
  loadFault=false;slotConflict=false;saved=true}
  catch{saved=false;loadFault=true}
 }
@@ -467,7 +476,7 @@ function readLatest(){
  }catch{$('err').textContent='本机进度已移除或无法读取，当前进度仍在。请先导出备份。';return}
  closeBox();render()
 }
-function show(title,body,lock=false){let m=$('modal');clearOutput55();m.classList.remove('training','readerOpen5');m.innerHTML=(lock?'':'<button class=close aria-label="关闭" onclick="document.getElementById(\'modal\').close()">×</button>')+'<h2>'+title+'</h2>'+body;m.oncancel=e=>{if(lock)e.preventDefault()};if(!m.open)m.showModal();m.scrollTop=0}
+function show(title,body,lock=false){let m=$('modal');clearOutput55();m.classList.remove('training','readerOpen5','welcome');m.innerHTML=(lock?'':'<button class=close aria-label="关闭" onclick="document.getElementById(\'modal\').close()">×</button>')+'<h2>'+title+'</h2>'+body;m.oncancel=e=>{if(lock)e.preventDefault()};if(!m.open)m.showModal();m.scrollTop=0}
 function closeBox(){$('modal').close()}
 function btn(t,fn,k=''){return '<button class="'+k+'" onclick="'+fn+'">'+t+'</button>'}
 function opts(arr,i,fn){return '<div class=opts>'+arr.map((v,j)=>btn(v,fn+'('+j+')',i===j?'sel':'')).join('')+'</div>'}
@@ -820,9 +829,9 @@ function choose(i){let {id,left}=p.pending,a=stories[id],b=a[3+i];p.joy=cl(p.joy
 function profile(){show('身体档案 · '+esc(p.name),btn('健康趋势与体检 ↗','healthPage()','link')+'<div class="grid bio04"><div>当前体重<div class=num>'+weight()+' kg</div></div><div>模拟体脂<div class=num>'+(100*p.f/p.w).toFixed(1)+'%</div></div></div><div class=note>初始 '+p.init+' kg · '+p.bf+'%　当前临时水分变化 '+p.water.toFixed(1)+' kg</div><b>运动能力</b>'+['力量','心肺','协调'].map((v,i)=>'<div class="row ability04">'+v+'<span class=scale04><i style="width:'+cl([p.power,p.cardio,p.skill][i])+'%"></i></span><b>'+[p.power,p.cardio,p.skill][i].toFixed(1)+'</b></div>').join('')+'<br><div class=row><b>区域变化（模拟）</b><small>肌肉增量 / 疲劳</small></div>'+groups.map((g,i)=>'<div class="row line region04">'+g+'<span>+'+p.m[i].toFixed(2)+' kg　·　'+Math.round(p.fatigue[i])+'%</span></div>').join('')+'<p class=note>外观随长期变化更新。能力初值均为 30。游戏采用简化规则，数值不能预测真实体型或评估健康。没有理想身材评分。</p>'+btn('回到今天','closeBox()','secondary wide'))}
 function oldReport(){show('这一生 · 第 '+p.n+' 天',btn('查看健康变化与家庭故事','healthPage()','link')+'<p class=note>起初的愿望<br>「'+esc(p.wish)+'」</p><div class=grid>'+p.count.map((n,i)=>'<div class=line>'+modes[i]+'<b>'+n+' 天</b></div>').join('')+'</div><p class=diary>'+(p.n?'第 '+p.best.n+' 天，是你记下的第一个幸福感高峰。':'故事刚刚开始。')+'</p>'+btn('翻开回忆相册 · '+p.chapters.length,'friends(2)','secondary wide')+lines([...p.mem].reverse())+'<div class=note>无论身材怎样，练或不练，都请记得好好爱自己。</div>'+btn('继续生活','closeBox()','primary wide'))}
 function num(k,s,v,min,max){return '<label>'+s+'<input required type=number id='+k+' value="'+v+'" min='+min+' max='+max+'></label>'}
-function create(o=base){show('开启新人生',btn('⚄ 随机生成','randomize()','secondary')+btn('使用人生码','seed5()','link')+'<form id=form><canvas id=look width=320 height=190></canvas><div class=grid><label>名字<input id=nm maxlength=10 required value="'+esc(o.name)+'"></label>'+field('性别','sex',['男','女'],o.sex)+num('age','年龄 · 18–70',o.age,18,70)+num('h','身高 cm',o.h,140,220)+num('w','体重 kg',o.w,40,180)+num('bf','体脂率 %',o.bf,8,55)+field('体型轮廓','build',['偏外胚 · 修长','偏中胚 · 健壮','偏内胚 · 圆润'],o.build)+field('肤色','skin',['浅杏','暖麦','棕色','深棕'],o.skin)+field('头发','hair',['光头','短发','浓密'],o.hair)+field('毛发','fuzz',['稀疏','普通','浓密'],o.fuzz)+prefsFields(o)+field('家庭剧情','kin4',kinOptions,o.kin??(o.age>=60?3:0))+field('角色类固醇经历（非医疗）','past4',['无使用史','正在使用 · 风险剧情','曾经使用'],o.past??0)+'</div><label>写给未来的自己<input maxlength=65 id=wish value="'+esc(o.wish)+'"></label><small>外貌预设不决定训练潜力。只有一个本机存档。</small><button class="primary wide">确认角色 →</button></form>')
+function create(o=base){show(entering?(o===base?'自定义角色':'编辑角色'):'开启新人生',btn('⚄ 随机生成','randomize()','secondary')+(entering?btn('返回选择','arrival()','link'):btn('使用人生码','seed5()','link'))+'<form id=form><canvas id=look width=320 height=190></canvas><div class=grid><label>名字<input id=nm maxlength=10 required value="'+esc(o.name)+'"></label>'+field('性别','sex',['男','女'],o.sex)+num('age','年龄 · 18–70',o.age,18,70)+num('h','身高 cm',o.h,140,220)+num('w','体重 kg',o.w,40,180)+num('bf','体脂率 %',o.bf,8,55)+field('体型轮廓','build',['偏外胚 · 修长','偏中胚 · 健壮','偏内胚 · 圆润'],o.build)+field('肤色','skin',['浅杏','暖麦','棕色','深棕'],o.skin)+field('头发','hair',['光头','短发','浓密'],o.hair)+field('毛发','fuzz',['稀疏','普通','浓密'],o.fuzz)+prefsFields(o)+field('家庭剧情','kin4',kinOptions,o.kin??(o.age>=60?3:0))+field('角色类固醇经历（非医疗）','past4',['无使用史','正在使用 · 风险剧情','曾经使用'],o.past??0)+'</div><label>写给未来的自己<input maxlength=65 id=wish value="'+esc(o.wish)+'"></label><small>外貌预设不决定训练潜力。只有一个本机存档。</small><button class="primary wide">确认角色 →</button></form>')
 let read=()=>({name:$('nm').value.trim()||'小满',age:val('age'),sex:val('sex'),h:val('h'),w:val('w'),bf:val('bf'),build:val('build'),skin:val('skin'),hair:val('hair'),fuzz:val('fuzz'),ori:val('orient'),rom:val('romance'),interest:val('interests'),past:val('past4'),kin:val('kin4'),wish:$('wish').value.trim()||'今天也好好爱自己。'})
-$('form').oninput=()=>paint($('look'),start(read()));$('form').oninput();$('form').onsubmit=e=>{e.preventDefault();draft=read();show('确认开启新人生？','将替换当前角色和所有日记，无法回溯。'+btn('确认替换并开始','remember5();p=book5(start(draft));back()','primary wide')+btn('返回编辑','create(draft)','wide'))}}
+$('form').oninput=()=>paint($('look'),start(read()));$('form').oninput();$('form').onsubmit=e=>{e.preventDefault();draft=read();if(entering&&!hasLocal)return beginLife();show('确认开启新人生？','将替换当前角色和所有日记，无法回溯。'+btn('确认替换并开始','beginLife()','primary wide')+btn('返回编辑','create(draft)','wide'))}}
 let draft
 function randomize(){stream5={rng:Math.floor(Math.random()*4294967295)};try{randomCharacter5()}finally{stream5=null}}function randomCharacter5(){let sex=pick([0,1]),h=pick([159,163,166,168,172,175,180])+6*(1-sex);create({name:pick(['江野','小树','许晴','南星','顾言','林晓','阿澈','岁岁']),sex,h,w:Math.round(h*h/10000*pick([20,22,23,25,28])),age:18+Math.floor(dice()*53),bf:pick([16,20,24,28])+sex*5,skin:pick([0,1,2,3]),hair:pick([0,1,2]),ori:pick([0,1,2,3,4,5]),rom:pick([0,1,2]),interest:2,fuzz:pick([0,1,2]),build:pick([0,1,2]),wish:pick(['想和朋友一起走遍这座城市。','我喜欢举起重量的感觉。','希望多年后，我仍能做自己喜欢的事。'])})}
 const sources=["https://orthoinfo.aaos.org/en/diseases--conditions/shoulder-impingementrotator-cuff-tendinitis/","https://orthoinfo.aaos.org/en/diseases--conditions/achilles-tendinitis/","https://orthoinfo.aaos.org/en/diseases--conditions/patellofemoral-pain-syndrome/","https://orthoinfo.aaos.org/en/diseases--conditions/hamstring-muscle-injuries/","https://orthoinfo.aaos.org/en/diseases--conditions/biceps-tendon-tear-at-the-elbow/","https://orthoinfo.aaos.org/en/diseases--conditions/sprained-ankle/","https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures-of-the-foot-and-ankle/","https://orthoinfo.aaos.org/en/diseases--conditions/de-quervains-tendinosis/","https://orthoinfo.aaos.org/en/diseases--conditions/biceps-tendinitis/","https://orthoinfo.aaos.org/en/diseases--conditions/rotator-cuff-tears/","https://orthoinfo.aaos.org/en/diseases--conditions/anterior-cruciate-ligament-acl-injuries/","https://orthoinfo.aaos.org/en/diseases--conditions/meniscus-tears/","https://orthoinfo.aaos.org/en/diseases--conditions/plantar-fasciitis-and-bone-spurs/","https://orthoinfo.aaos.org/en/diseases--conditions/golfers-elbow-medial-epicondylitis/","https://orthoinfo.aaos.org/en/diseases--conditions/herniated-disk-in-the-lower-back/","https://orthoinfo.aaos.org/en/diseases--conditions/thigh-muscle-strains/","https://my.clevelandclinic.org/health/diseases/15224-back-strains-and-sprains","https://my.clevelandclinic.org/health/diseases/21696-pulled-calf-muscle","https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html","https://orthoinfo.aaos.org/en/diseases--conditions/shoulder-separation/","https://my.clevelandclinic.org/health/diseases/21832-triangular-fibrocartilage-complex-tear-tfcc","https://www.orthoinfo.org/bodypart/shoulder/pectoralis-tendon-tear/","https://www.orthoinfo.org/bodypart/elbow/tennis-elbow-lateral-epicondylitis/","https://sportsmedicine.mayoclinic.org/condition/kneecap-instability-patellar-tendinitis/page/0","https://my.clevelandclinic.org/health/diseases/10265-back-strains-and-sprains","https://my.clevelandclinic.org/health/diseases/21558-pulled-calf-muscle","https://www.mayoclinic.org/diseases-conditions/golfers-elbow/symptoms-causes/syc-20372868","https://my.clevelandclinic.org/health/diseases/groin-strain","https://www.orthoinfo.org/bodypart/hip-thigh/muscle-strains-in-the-thigh/"]
@@ -2104,7 +2113,38 @@ rec.stop()
 }
 
 
-restoreSlot();p=book5(p);render();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!document.hidden&&!$('modal').open)paint($('art'),p,++tick)},480)
+
+let entering=true,hasLocal=false
+function arrival(){
+ document.body.classList.add('arrival')
+ const resume=hasLocal?btn('继续上次进度<small>'+esc(p.name)+' · '+(p.book.done?'已完结':'第 '+(p.n+1)+' 天')+'</small>','resumeLife()','wide'):''
+ show('海风街 · 健身模拟器','<canvas id=port width=320 height=190 aria-label="海风街训练室"></canvas><h3>今天，想从哪里开始？</h3>'+
+ btn('随机生成 →<small>随机搭配年龄和体型，可再调整</small>','randomize()','primary')+
+ btn('自定义角色 →<small>设置年龄、身高、体重和体脂</small>','create()','secondary')+resume+
+ '<p>'+(loadFault?'本机存档读取失败。可临时体验，请通过存档管理备份。':'进度仅保存在当前浏览器。<br>清除网站数据会删除存档。')+'</p>',true)
+ $('modal').classList.add('welcome')
+ paint($('port'),start(base))
+}
+function leaveArrival(){
+ entering=false
+ document.body.classList.remove('arrival')
+ $('modal').classList.remove('welcome')
+}
+function resumeLife(){
+ if(!hasLocal)return
+ leaveArrival();closeBox();render()
+}
+function beginLife(){
+ if(!entering||hasLocal)remember5()
+ p=book5(start(draft));leaveArrival();back()
+}
+$('modal').addEventListener('close',()=>{if(entering&&!$('modal').open)arrival()})
+function openEntry(){
+ entering=true;hasLocal=false;p=start(base);lastSlot=null;brokenRaw=null
+ restoreSlot();p=book5(p);arrival()
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)openEntry()})
+openEntry();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!document.hidden&&!$('modal').open)paint($('art'),p,++tick)},480)
 </script></html>
 
 
