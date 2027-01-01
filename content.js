@@ -3,6 +3,98 @@ window.PORTFOLIO = {
   "resumeUrl": "邢皓楠-系统策划-2026.pdf",
   "games": [
     {
+      "id": "fitness-life",
+      "category": "simulation",
+      "type": "生活模拟 / 长线养成",
+      "title": "健身模拟器 · 海风街",
+      "subtitle": "FITLIFE",
+      "role": "自然训练 23 · 网页版",
+      "summary": "从零开始安排力量、有氧、休息与饮食，在日常事件中体会健康生活和长期训练的变化。",
+      "tags": [
+        "长线养成",
+        "日程策略",
+        "存档系统"
+      ],
+      "description": "建立随机或自定义角色，在海风街度过不同阶段的人生。规划训练与休息、体验事件、参与挑战与四周赛，查看阶段总结。",
+      "contribution": "将训练计划、精力、恢复、日常选择和长期体型变化相互关联，支持快进、挑战排期、独立进度与 JSON 存档。",
+      "lesson": "通过逐日安排与反馈降低管理负担，以挑战和生活事件为阶段目标，让长期训练不只是数值积累。模拟结果不是医学建议。封面取自第20版验收截图，试玩为第23版。",
+      "poster": "https://gamefolio-personal-template-oct07.brayan95hoegerwoo.chatgpt.site/assets/fitness-20-preview.png",
+      "media": "",
+      "playUrl": "https://gamefolio-personal-template-oct07.brayan95hoegerwoo.chatgpt.site/games/fitness/index.html",
+      "controls": "鼠标或触屏；建角后安排训练/休息，结算一天或快进。",
+      "availability": "网页试玩 · 自然训练 23",
+      "scope": "网页试玩 · 自然训练 23"
+    },
+    {
+      "id": "mist-beacon",
+      "category": "strategy",
+      "type": "策略塔防 / 随机养成",
+      "title": "雾灯守望",
+      "subtitle": "MIST BEACON",
+      "role": "Godot v0.6.46",
+      "summary": "编排灯卫、分路布阵，在夜战与随机刻印选择中守住灯塔。",
+      "tags": [
+        "阵容构筑",
+        "战术调度",
+        "风险收益"
+      ],
+      "description": "以灯塔守卫为目标，在营地准备阵容，选择路径、升级与刻印。进入连续夜战，利用集火、技能和灯卫护盾抵御敌方。",
+      "contribution": "将随机转盘的耐久支出与收益连接到战斗决策，以射程、分路、集火、护盾来源反馈帮助玩家识别风险。",
+      "lesson": "逐轮迭代强化转盘风险提示和战斗反馈。0.6.46 交接记录包含48局脚本模拟、累计费用、两目标集火等回归，非真人测试。封面为历史实际夜战画面。",
+      "poster": "https://gamefolio-personal-template-oct07.brayan95hoegerwoo.chatgpt.site/assets/mist-beacon-preview.png",
+      "media": "",
+      "playUrl": "https://gamefolio-personal-template-oct07.brayan95hoegerwoo.chatgpt.site/games/mist-beacon/index.html",
+      "controls": "鼠标或触屏操作界面；建议使用桌面浏览器。",
+      "availability": "网页试玩 · v0.6.46",
+      "scope": "网页试玩 · v0.6.46"
+    },
+    {
+      "id": "one-meter",
+      "category": "strategy",
+      "type": "2D 俯视 / 回合战术",
+      "title": "偏一米",
+      "subtitle": "ONE METER",
+      "role": "Godot v0.6.1",
+      "summary": "用牵引、地形、位移和技能组合控制敌人的落点与攻击线，验证不同战术路线。",
+      "tags": [
+        "战术沙盒",
+        "角色定位",
+        "战斗回看"
+      ],
+      "description": "原创几何白模。包含6个主关、2个挑战关、6选4编队、地形对照、自定义沙盒和战术示范。",
+      "contribution": "将移动、聚怪、爆破、穿透、造墙和受击位置放入统一规则；可逐步查看示范或接手演练，比较不同路线。",
+      "lesson": "不把通过关卡等同最优解：用同阵容条件下的失血、确认次数和站位差异说明设计空间。v0.6.1 完成20组脚本回归；封面为v0.1.1实测截图。",
+      "poster": "https://gamefolio-personal-template-oct07.brayan95hoegerwoo.chatgpt.site/assets/one-meter-preview.png",
+      "media": "",
+      "playUrl": "https://gamefolio-personal-template-oct07.brayan95hoegerwoo.chatgpt.site/games/one-meter/index.html",
+      "controls": "鼠标选中角色/格子和行动；示范用左右键逐步查看。",
+      "availability": "网页试玩 · v0.6.1",
+      "scope": "网页试玩 · v0.6.1"
+    },
+    {
+      "id": "starfruit-relay",
+      "category": "sports",
+      "type": "2v2 即时对战 / 精灵协作",
+      "title": "星果接力",
+      "subtitle": "STARFRUIT RELAY",
+      "role": "Godot v0.3 · 像素美术版",
+      "summary": "组成双精灵搭档，利用传果、抢断、技能与走位将星果送入对手球门。",
+      "tags": [
+        "角色差异",
+        "AI队友",
+        "双人协同"
+      ],
+      "description": "四只原创精灵组成蓝红两队，围绕星果展开快速攻防。炭角羊、潮鼓蟹、薄荷蛾和线圈蜗提供不同技能与定位。",
+      "contribution": "让持果、传果、抢断、移动与技能互相制约；三档难度、AI队友与对手保证一个玩家也能体验2v2。",
+      "lesson": "在战斗规则固定时迭代像素美术和动作辨识，让持果标记、队色、血条与技能预警更清晰。网页版保留单人加AI，局域网联机仅桌面版。",
+      "poster": "https://gamefolio-personal-template-oct07.brayan95hoegerwoo.chatgpt.site/assets/starfruit-preview.png",
+      "media": "",
+      "playUrl": "https://gamefolio-personal-template-oct07.brayan95hoegerwoo.chatgpt.site/games/starfruit/index.html",
+      "controls": "WASD 移动，左键普攻/传果，右键技能，空格要球；Enter 开赛。",
+      "availability": "网页试玩 · v0.3",
+      "scope": "网页试玩 · v0.3 · 单人 + AI"
+    },
+    {
       "id": "goodnight-count",
       "category": "simulation",
       "type": "生活模拟 / 夜间探索",
